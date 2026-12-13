@@ -3,7 +3,11 @@ use horizon_client::Result;
 
 impl Game<'_> {
     /// Aim at a face of `pos` the crosshair can reach; the face hit.
-    pub(super) fn aim_block(&mut self, pos: [i32; 3], face: Option<[i32; 3]>) -> Result<[i32; 3]> {
+    pub(super) fn aim_block_impl(
+        &mut self,
+        pos: [i32; 3],
+        face: Option<[i32; 3]>,
+    ) -> Result<[i32; 3]> {
         let eye = self.eye_position().ok_or("no player")?;
         let centre = pos.map(|v| f64::from(v) + 0.5);
         let boxes = self.outline_boxes(pos);

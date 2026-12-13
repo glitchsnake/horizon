@@ -963,6 +963,11 @@ impl Game<'_> {
         Ok(())
     }
 
+    /// Aim at a face of `pos` the crosshair can reach; the face hit.
+    fn aim_block(&mut self, pos: [i32; 3], face: Option<[i32; 3]>) -> Result<[i32; 3]> {
+        self.aim_block_impl(pos, face)
+    }
+
     /// `--sneak` on place or interact: hold the sneak key now and click a
     /// couple of ticks later, from the lowered eye (see [`SneakClick`]).
     fn sneak_click(
