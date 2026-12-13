@@ -646,6 +646,7 @@ impl Game<'_> {
                 horizon_client::streaming::SaveStep::Pending => unreachable!(),
             }
         }
+        self.sync_dirty_tick_chunks();
         let keys: Vec<_> = self.world.modified.iter().copied().collect();
         let census = self.collect_chunk_provenance(keys.iter().copied());
         self.save.save_attachments(&self.world.attachments)?;

@@ -504,9 +504,16 @@ impl Game<'_> {
     /// Mark every resident chunk whose scheduled block or fluid tick queue was
     /// modified (insert, dequeue, or clear) so saves and clean unloads persist it.
     pub(in crate::game) fn sync_dirty_tick_chunks(&mut self) {
+        self.sync_dirty_tick_chunks_with(&[]);
+    }
+    /// Variant that also includes departing chunks already removed from `self.world.chunks`.
+    pub(in crate::game) fn sync_dirty_tick_chunks_with(
+        &mut self,
+        extra: &[std::sync::Arc<horizon_client::chunk::Chunk>],
+    ) {
         for pos in self.block_ticks.drain_dirty_chunks() {
             let key = (pos.x, pos.z);
-            if self.world.chunks.contains_key(&key) {
+            if self.world.chunks.contains_key(&key) || extra.iter().any(|c| (c.x, c.z) == key) {
                 self.world.modified.insert(key);
             }
         }
