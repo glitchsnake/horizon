@@ -379,6 +379,7 @@ impl Game<'_> {
                             horizon_client::streaming::SaveStep::Protos(protos) => {
                                 self.native_proto_snapshots(&protos);
                                 if self.streaming.submit_protos(protos) {
+                                    self.sync_dirty_tick_chunks();
                                     save.stage = Stage::Chunks(
                                         self.world.modified.iter().copied().collect(),
                                     );
