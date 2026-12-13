@@ -29,7 +29,7 @@ impl Game<'_> {
         // The first other block a ray stopped at, to name what is in the way.
         let mut in_the_way: Option<[i32; 3]> = None;
         for (b, f) in targets {
-            for frac in [0.9, 0.6, 0.0] {
+            for frac in [0.99, 0.9, 0.6, 0.0] {
                 let point = aim_face_point(&b, f, frac);
                 let (yaw, pitch) = yaw_pitch(eye, point);
                 let dir = crate::game::view_vector(yaw, pitch);
@@ -93,5 +93,11 @@ mod tests {
         let button = [3.3125, 101.375, 2.875, 3.6875, 101.625, 3.0];
         let q = aim_face_point(&button, [0, 0, -1], 0.9);
         assert!(q[2] > 2.875 && q[2] < 3.0);
+        // Steep west ray to a top slab [0, 0.5, 0]..[1, 1, 1] from [-0.3, 2.62, 0.5]
+        // enters x = 0 below y = 1.0 when sampling near the face (frac = 0.99).
+        let top_slab = [0.0, 0.5, 0.0, 1.0, 1.0, 1.0];
+        let west = aim_face_point(&top_slab, [-1, 0, 0], 0.99);
+        let t_west = 0.3 / (west[0] - (-0.3));
+        assert!(2.62 + t_west * (west[1] - 2.62) < 1.0);
     }
 }
