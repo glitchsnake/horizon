@@ -394,10 +394,11 @@ REFUSAL = ("Failed to load datapacks, can't proceed with server load. "
            'You can either fix your datapacks or reset to vanilla with --safeMode')
 DIAGNOSTICS = {
     'missing': ['Unbound values in registry ResourceKey[minecraft:root / minecraft:predicate]: [prg:missing]'],
-    'cycle': ['Found loot table element validation problem in {prg:loop@minecraft:predicate}.term'
-              '->{prg:ref@minecraft:predicate}.terms[0]: prg:loop of type minecraft:predicate is recursively called',
-              'Found loot table element validation problem in {prg:ref@minecraft:predicate}.terms[0]'
-              '->{prg:loop@minecraft:predicate}.term: prg:ref of type minecraft:predicate is recursively called'],
+    'cycle': ['Found validation problems in loot data: :',
+              '{prg:loop@minecraft:predicate}.term'
+              '->{prg:ref@minecraft:predicate}.terms[0]: [Error] prg:loop of type minecraft:predicate is recursively called',
+              '{prg:ref@minecraft:predicate}.terms[0]'
+              '->{prg:loop@minecraft:predicate}.term: [Error] prg:ref of type minecraft:predicate is recursively called'],
     'tag_missing': ['Unbound tags in registry ResourceKey[minecraft:root / minecraft:predicate]: [prg:none]'],
 }
 # A lone holder is reported as the list form's first element.
